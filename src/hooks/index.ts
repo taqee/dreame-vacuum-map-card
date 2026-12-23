@@ -15,6 +15,7 @@ export { useConfirmTap } from './useConfirmTap';
 export { getEntityState, readSelectEntity } from './useEntityState';
 export { usePublishedSelect } from './usePublishedSelect';
 export { useVacuumMachineState } from './useVacuumMachineState';
+export { useStableValue } from './useStableValue';
 export { useMapGeometry } from './useMapGeometry';
 export type { DeviceEntities, DeviceEntityExtra } from './useLoadDeviceEntities';
 export type { VacuumEntityIds } from './useVacuumEntityIds';

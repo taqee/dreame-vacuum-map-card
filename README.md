@@ -92,6 +92,38 @@ settings and toasts. Keys are looked up as segment id first, then as the device-
 name; anything not listed keeps its original name. Cleaning commands always use the
 segment id, so renaming is purely cosmetic.
 
+### Your home in 3D
+
+`home_3d` shows a drawing of your home in place of the robot's map picture. Everything else in the card stays the same: modes, buttons, settings, and room, zone and spot cleaning.
+
+```yaml
+home_3d:
+  map_id: 1 # Optional, the `saved_map_id` of the map camera. Needed when the robot has several maps
+  rooms: # One for every room of the map, keyed by segment id
+    1:
+      outline: [[0, 0], [4000, 0], [4000, 3000], [0, 3000]]
+      color: '#c5dfe2' # Optional
+      label: [2000, 1500] # Optional, where the name goes
+    2:
+      outline: [[4000, 0], [7000, 0], [7000, 3000], [4000, 3000]]
+  walls: # Optional
+    - { from: [0, 0], to: [7000, 0] }
+    - { from: [4000, 0], to: [4000, 3000], openings: [[0.1, 0.4]] } # Doorways, from 0 (start) to 1 (end of the wall)
+  doors: # Optional, open door leaves from the hinge to the free end
+    - { from: [4000, 300], to: [4800, 300] }
+  furniture: # Optional
+    - { type: double_bed, at: [1100, 1500], turn: 90, size: [1600, 2000] }
+    - { type: sofa, at: [5500, 500], turn: 180 }
+```
+
+- Points are `[x, y]` in the robot's coordinates, in millimetres. The `rooms` and `vacuum_position` attributes of the map camera use the same ones, which helps to find them.
+- `turn` is in degrees, counter-clockwise. A piece looks towards smaller `y` at 0 and larger `x` at 90. `size` is the width and depth in millimetres.
+- Furniture types: `air_conditioner`, `armchair`, `cabinet`, `chair`, `coffee_table`, `corner_sofa`, `counter`, `desk`, `dining_table`, `double_bed`, `dresser`, `freezer`, `fridge`, `nightstand`, `plant`, `round_table`, `rug`, `shelf`, `single_bed`, `sink`, `sofa`, `sofa_2`, `stove`, `tv`, `wardrobe`, `washer`.
+- Tap a room to select it, in room mode. Drag to turn the home, and use the 2D/3D button to look at it from above. The map lock stops turning and zooming.
+- Zones and spots are drawn on the view from above, so zone mode always uses it.
+- The robot's path is drawn from the positions the card receives while it is open. It is not the full path the robot remembers.
+- The robot's own picture comes back when the rooms on the map no longer match the drawing, for example after a new map, and in browsers without WebGL.
+
 ### Landscape layout
 
 There is no option to set. When the card is at least 48rem (768px) wide, the controls move into a side column and the map fills the rest. The column is on the left for left-to-right languages and on the right for right-to-left languages such as Hebrew.

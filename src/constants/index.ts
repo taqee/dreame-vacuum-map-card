@@ -86,6 +86,7 @@ export const UI = {
 // LocalStorage keys
 export const STORAGE_KEY = {
   MAP_LOCKED: 'dreame-vacuum-map-locked',
+  HOME_VIEW: 'dreame-vacuum-card:home_view',
   AREA_SELECTION_MODE: 'dreame-vacuum-card:area_selection_mode',
   ROOM_SELECTS: 'dreame-vacuum-card:room_selects',
   REPEAT_COUNT: 'dreame-vacuum-card:repeat_count',
