@@ -121,6 +121,7 @@ home_3d:
 - Furniture types: `air_conditioner`, `armchair`, `cabinet`, `chair`, `coffee_table`, `corner_sofa`, `counter`, `desk`, `dining_table`, `double_bed`, `dresser`, `freezer`, `fridge`, `nightstand`, `plant`, `round_table`, `rug`, `shelf`, `single_bed`, `sink`, `sofa`, `sofa_2`, `stove`, `tv`, `wardrobe`, `washer`.
 - Tap a room to select it, in room mode. Drag to turn the home, and use the 2D/3D button to look at it from above. The map lock stops turning and zooming.
 - Zones and spots are drawn on the view from above, so zone mode always uses it.
+- The background follows your Home Assistant theme, light or dark. The home keeps its white walls and room colours.
 - The robot's path is drawn from the positions the card receives while it is open. It is not the full path the robot remembers.
 - The robot's own picture comes back when the rooms on the map no longer match the drawing, for example after a new map, and in browsers without WebGL.
 
