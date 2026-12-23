@@ -12,6 +12,9 @@ interface MapControlsProps {
   showZoomControls?: boolean;
   isMapLocked: boolean;
   onToggleLock: () => void;
+  /** Which view of the drawn home a tap switches to. Left out where there is only one. */
+  otherHomeView?: '2D' | '3D';
+  onHomeViewToggle?: () => void;
 }
 
 export function MapControls({
@@ -24,6 +27,8 @@ export function MapControls({
   showZoomControls = true,
   isMapLocked,
   onToggleLock,
+  otherHomeView,
+  onHomeViewToggle,
 }: MapControlsProps) {
   const { t } = useTranslation();
   const isMapView = viewMode === 'map';
@@ -38,6 +43,11 @@ export function MapControls({
       {showViewToggle && onViewToggle && (
         <button className="map-controls__button" onClick={onViewToggle} aria-label={viewLabel} title={viewLabel}>
           <ViewIcon size={18} />
+        </button>
+      )}
+      {otherHomeView && !isListView && (
+        <button className="map-controls__button map-controls__button--text" onClick={onHomeViewToggle}>
+          {otherHomeView}
         </button>
       )}
       {showZoomControls && !isMapLocked && !isListView && (

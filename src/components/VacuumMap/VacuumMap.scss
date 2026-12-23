@@ -47,6 +47,27 @@
     -webkit-user-drag: none;
   }
 
+  // Still loaded behind the drawn home: its size places zones, spots and the flat view
+  &--home &__image {
+    opacity: 0;
+  }
+
+  // The drawn home shows the selection itself, so the segments above it only take the taps
+  &--home &__room-segment,
+  &--home &__room-segment:hover {
+    fill: transparent;
+    stroke: none;
+    filter: none;
+  }
+
+  // At the bottom, clear of the room names in the middle
+  &--home &__overlay {
+    align-items: flex-end;
+    padding: 0.75rem;
+    background: none;
+    text-align: center;
+  }
+
   &__placeholder {
     color: var(--text-secondary);
     text-align: center;

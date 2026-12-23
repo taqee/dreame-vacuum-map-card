@@ -38,6 +38,11 @@
       transition: transform 0.2s ease;
     }
 
+    &--text {
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
     &--lock {
       margin-top: 0.25rem;
     }

@@ -1,3 +1,5 @@
+import type { HomeLayout } from '@/home/layout';
+
 export interface HassEntity {
   entity_id: string;
   state: string;
@@ -67,6 +69,8 @@ export interface HassConfig {
   room_label_scale?: number;
   /** Maximum height of the map area as a CSS length, e.g. '520px' or '60vh', or a number of pixels. */
   map_height?: string | number;
+  /** A home drawn by the user, shown in 3D in place of the robot's map picture. */
+  home_3d?: HomeLayout;
 }
 
 export interface HassUnitSystem {

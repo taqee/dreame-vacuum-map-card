@@ -6,6 +6,7 @@
  */
 
 import { z } from 'zod';
+import { homeLayoutSchema } from '@/home/layout';
 
 /**
  * Type-safe attribute getter with overloads for common types.
@@ -94,6 +95,7 @@ export const configSchema = z
     room_names: z.record(z.string(), z.string()).optional(),
     room_label_scale: z.number().positive().optional(),
     map_height: z.union([z.string(), z.number().positive()]).optional(),
+    home_3d: homeLayoutSchema.optional(),
   })
   .passthrough();
 
